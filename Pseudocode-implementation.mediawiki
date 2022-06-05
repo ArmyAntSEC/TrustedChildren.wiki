@@ -1,5 +1,26 @@
 This document specifies all key algorithms
 For table definitions, see [[Detailed data processing model]]
+= Device runs first time after reset or install =
+
+== Device ==
+ TABLE General
+
+ SET General.SecretKey as call GenerateSecretKey
+ SET General.PublicKey as call CreatePublicKeyFromSecretKey with General.SecretKey
+ SET General.UUID as call CreateRandomAndUniqueID
+ SET Message.PublicKey as General.PublicKey
+ SET Message.UUID as General.UUID
+ SEND Message
+
+== Server ==
+ TABLE Recipients
+
+ SET StoredUUID as GET PublicKeyToUUIDMapping.UUID where 
+                   PublicKey equals Request.RecipientPublicKey
+ IF StoredUUID is NULL
+  SET Data.PublicKey as Request.PublicKey
+  SET Data.UUID as Request.UUID
+  STORE Data in Recipients
 
 = Device has a new position =
 
@@ -8,7 +29,7 @@ For table definitions, see [[Detailed data processing model]]
 
  SET Position as (Current position of the device)
  FOR Recipient in Recipients
-  SET Message[Recipient].EncryptedPos as Encrypt Position with Recipient.PublicKey
+  SET Message[Recipient].EncryptedPos as call Encrypt Position with Recipient.PublicKey
   SET Message[Recipient].RecipientPublicKey as Recipient.PublicKey
   SET Message[Recipient].SenderNickname as General.Nickname
   SET Message[Recipient].SenderUUID as General.UUID
