@@ -11,7 +11,7 @@ All position data is encrypted by the sender device with the public key of each 
 Trusted Children is specifically designed to alert the person being tracked whenever their position is being monitored. This incentivises parents to not track their children unless they have real cause for concern. In addition, the transparency of when a child is being tracked means that they can feel secure that they are not being tracked in between those notifications.
 
 == Large-scale data leaks ==
-Trusted Children does not gather any personal data other than a user-chosen nickname and last known position. Logs of last known position are routinely purged after 48 hours, meaning even in the case of a leak, the data carries exceptionally little information. 
+Trusted Children does not gather any personal data other than a user-chosen nickname and last known position. No logs are kept, meaning only a single position is stored for each device at any one time. This means that even in the case of a leak, the data carries exceptionally little information. 
 
 As mentioned above, all position data is encrypted before sending to the servers. Only the recipient can decrypt the data with a private key that is generated on the device and never leaves it.
 
@@ -29,5 +29,27 @@ Each device generates the following keys:
 In addition, the user enters the following:
 - A nickname
 
-The app sends the 
+The app registers the public key and the UUID with the server.
+
+== Granting access to track position ==
+# The recipient displays the public key and nickname (As a QR code) on their device screen.
+# The sender scans the public key and nickname and stores these.
+
+== Sending a position ==
+The sender device:
+# The sender encrypts the position with each of the public keys it has stored.
+# The sender sends a message to the server consisting of
+## Device ID of sender device
+## Array with one element per recipient
+### The public key of the recipient
+### The position data encrypted with the above public key
+The server
+# The server converts the recipient public keys to recipient UUID.
+# The server stores the encrypted position data in a table with the recipient UUID as a primary key and the sender nickname and UUID as sender meta-data.
+
+
+== Getting a position ==
+# The recipient sends their UUID
+# The server returns a list of all encrypted positions indexed for the UUID of the recipient.
+# The recipient device uses its secret key to decrypt the positions.
   
