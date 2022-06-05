@@ -21,7 +21,8 @@ For table definitions, see [[Detailed data processing model]]
  TABLE LastKnownPositions
 
  FOR RecipientMessage in Request
-  SET Entry.RecipientUUID as GET PublicKeyToUUIDMapping.UUID where PublicKey equals RecipientMessage.RecipientPublicKey
+  SET Entry.RecipientUUID as GET PublicKeyToUUIDMapping.UUID where 
+                                 PublicKey equals RecipientMessage.RecipientPublicKey
   SET Entry.SenderUUID as RecipientMessage.SenderUUID
   SET Entry.SenderNickname as RecipientMessage.SenderNickname
   SET Entry.PublicKey as RecipientMessage.RecipientPublicKey
