@@ -29,3 +29,17 @@ For table definitions, see [[Detailed data processing model]]
   STORE Entry in LastKnownPositions
  END
 
+= Server receives a position request =
+ TABLE PublicKeyToUUIDMapping
+ TABLE LastKnownPositions
+
+ SET ListOfPositionsReceived as GET LastKnownPositions where RecipientUUID = Message.RecipientUUID
+ FOR I in LENGTH(ListOfPositionsReceived)
+  SET ThisPosition as ListOfPositionsReceived[I]
+  SET ReturnValue[I].SenderNickname as ThisPosition.SenderNickname
+  SET ReturnValue[I].Timestamp as ThisPosition.Timestamp
+  SET ReturnValue[I].EncryptedPositionData as ThisPosition.EncryptedPositionData
+ END
+ SEND ReturnValue
+
+ 
