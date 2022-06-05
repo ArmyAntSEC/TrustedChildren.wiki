@@ -1,0 +1,50 @@
+= Data storage tables =
+== Device ==
+These are the data storage tables on the device.
+
+=== General ===
+These is the generic configuration data stored on the device. These are used both for sending and receiving position.
+{|
+|+ Table of generic data stored on the device.
+|-
+! Field !! Comment 
+|-
+| PrivateKey || The private key used to decrypt any positions sent to me.
+|-
+| PublicKey || The public key shared with anyone whose position we want to access.
+|-
+| UUID || A random and unique ID which the server uses to identify and authenticate us.
+|}
+
+=== Sender ===
+This table contains one row per device we have allowed to receive our position and contains the information needed to send data to them and only them.
+{|
+|+ Table of data stored about each recipient of position data.
+|-
+! Field !! Comment 
+|-
+| Nickname || The nickname of the position recipient
+|-
+| RecipientPublicKey || The public key of the position recipient
+|}
+
+=== Recipient ===
+In recipient mode, all data is shown live from the server and nothing is stored.
+
+== Server ==
+The server stores the following tables.
+
+=== Public key to UUID mapping ===
+The recipient will use its UUID to list all senders who have sent a position. But the senders do not have access to the receivers' UUID but only their PublicKey. So the backend must be able to map from PublicKey to UUID.
+
+Each time a device first connects to the server after a reset or fresh install, it creates an entry in this table. This table is an append-only table and rows cannot be changed once created.
+
+{|
+|+ Mapping between public key and UUID
+|-
+! Field !! Primary !! Comment
+|-
+| PublicKey || X || The public key of a given device. Shared with all.
+|-
+| UUID || - || The UUID for the device using the PublicKey above.
+|}
