@@ -1,0 +1,31 @@
+This document specifies all key algorithms
+For table definitions, see [[Detailed data processing model]]
+
+= Device has a new position =
+
+ TABLE Recipients
+ TABLE General
+
+ SET Position as (Current position of the device)
+ FOR Recipient in Recipients
+  SET Message[Recipient].EncryptedPos as Encrypt Position with Recipient.PublicKey
+  SET Message[Recipient].RecipientPublicKey as Recipient.PublicKey
+  SET Message[Recipient].SenderNickname as General.Nickname
+  SET Message[Recipient].SenderUUID as General.UUID
+ END
+ SEND Message 
+
+= Server receives a message =
+ TABLE PublicKeyToUUIDMapping
+ TABLE LastKnownPositions
+ 
+ FOR RecipientMessage in Message
+  SET Entry.RecipientUUID as PublicKeyToUUIDMapping[RecipientMessage.RecipientPublicKey]
+  SET Entry.SenderUUID as RecipientMessage.SenderUUID
+  SET Entry.SenderNickname as RecipientMessage.SenderNickname
+  SET Entry.PublicKey as RecipientMessage.RecipientPublicKey
+  SET Entry.Timestamp as now
+  SET Entry.EncryptedPositionData as RecipientMessage.EncryptedPos
+  STORE Entry in LastKnownPositions
+ END
+
