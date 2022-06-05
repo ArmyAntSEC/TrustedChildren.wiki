@@ -49,6 +49,8 @@ Each time a device first connects to the server after a reset or fresh install, 
 | UUID || - || The UUID for the device using the PublicKey above.
 |}
 
+=== Last known position table ===
+
 The last known position table is the heart of the server. It contains one record for each position sent to each recipient. 
 {|
 |+ List of encrypted last known positions.
