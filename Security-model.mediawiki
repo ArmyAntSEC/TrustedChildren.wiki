@@ -1,0 +1,33 @@
+= Threat model =
+Trusted Children is an app developed by a small team mostly for private use to start with. As such, the app is not designed to be robust against persistent attacks by skilled adversaries. Instead, the focus of the threat model is more focused on the routine survailence that is very common with apps today.
+
+= The threats addressed =
+== App developers harvesting personal data from their users ==
+Here the app developers themselves are a threat. Trusted Children guarantees that no personal data except position is stored and that no long-lived logs of position are stored. Trusted Children also guarantees that the data stored is in no way shared with anyone other than the platform tools used to run the service (Amazon AWS) and never for analysis purposes.
+
+All position data is encrypted by the sender device with the public key of each individual recipient. The private keys of the users never leave the devices and as such, even total control of the servers is not enough to know the positions of any of the users.
+
+== Routine privacy invasion by parents on their children ==
+Trusted Children is specifically designed to alert the person being tracked whenever their position is being monitored. This incentivises parents to not track their children unless they have real cause for concern. In addition, the transparency of when a child is being tracked means that they can feel secure that they are not being tracked in between those notifications.
+
+== Large-scale data leaks ==
+Trusted Children does not gather any personal data other than a user-chosen nickname and last known position. Logs of last known position are routinely purged after 48 hours, meaning even in the case of a leak, the data carries exceptionally little information. 
+
+As mentioned above, all position data is encrypted before sending to the servers. Only the recipient can decrypt the data with a private key that is generated on the device and never leaves it.
+
+== Additional threats considered ==
+In order to protect against a user simply impersonating another, each device generates a random device id. This device ID is never shared except with the server. This random id serves as a shared secret between the device and the server for both identification and authentication.
+
+= Data transfer and storage model =
+
+== First run ==
+Each device generates the following keys:
+- A secret key
+- The corresponding public key
+- A randomised UUID
+
+In addition, the user enters the following:
+- A nickname
+
+The app sends the 
+  
