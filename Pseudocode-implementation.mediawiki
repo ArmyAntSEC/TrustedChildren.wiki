@@ -20,7 +20,7 @@ For table definitions, see [[Detailed data processing model]]
  TABLE PublicKeyToUUIDMapping
  TABLE LastKnownPositions
 
- FOR RecipientMessage in Message
+ FOR RecipientMessage in Request
   SET Entry.RecipientUUID as PublicKeyToUUIDMapping[RecipientMessage.RecipientPublicKey]
   SET Entry.SenderUUID as RecipientMessage.SenderUUID
   SET Entry.SenderNickname as RecipientMessage.SenderNickname
@@ -35,11 +35,11 @@ For table definitions, see [[Detailed data processing model]]
  TABLE PublicKeyToUUIDMapping
  TABLE LastKnownPositions
 
- SET ListOfPositionsReceived as GET LastKnownPositions where RecipientUUID = Message.RecipientUUID
+ SET ListOfPositionsReceived as GET LastKnownPositions where RecipientUUID = Request.RecipientUUID
  FOR I in LENGTH(ListOfPositionsReceived)
   SET ThisPosition as ListOfPositionsReceived[I]
-  SET ReturnValue[I].SenderNickname as ThisPosition.SenderNickname
-  SET ReturnValue[I].Timestamp as ThisPosition.Timestamp
-  SET ReturnValue[I].EncryptedPositionData as ThisPosition.EncryptedPositionData
+  SET Message[I].SenderNickname as ThisPosition.SenderNickname
+  SET Message[I].Timestamp as ThisPosition.Timestamp
+  SET Message[I].EncryptedPositionData as ThisPosition.EncryptedPositionData
  END
- SEND ReturnValue
+ SEND Message
