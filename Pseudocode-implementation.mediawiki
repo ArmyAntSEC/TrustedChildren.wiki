@@ -16,9 +16,10 @@ For table definitions, see [[Detailed data processing model]]
  SEND Message 
 
 = Server receives a message =
+
  TABLE PublicKeyToUUIDMapping
  TABLE LastKnownPositions
- 
+
  FOR RecipientMessage in Message
   SET Entry.RecipientUUID as PublicKeyToUUIDMapping[RecipientMessage.RecipientPublicKey]
   SET Entry.SenderUUID as RecipientMessage.SenderUUID
@@ -30,6 +31,7 @@ For table definitions, see [[Detailed data processing model]]
  END
 
 = Server receives a position request =
+
  TABLE PublicKeyToUUIDMapping
  TABLE LastKnownPositions
 
@@ -41,5 +43,3 @@ For table definitions, see [[Detailed data processing model]]
   SET ReturnValue[I].EncryptedPositionData as ThisPosition.EncryptedPositionData
  END
  SEND ReturnValue
-
- 
