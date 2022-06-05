@@ -48,3 +48,22 @@ Each time a device first connects to the server after a reset or fresh install, 
 |-
 | UUID || - || The UUID for the device using the PublicKey above.
 |}
+
+The last known position table is the heart of the server. It contains one record for each position sent to each recipient. 
+{|
+|+ List of encrypted last known positions.
+|-
+! Field !! Primary !! Comment
+|-
+| RecipientUUID || X || The UUID of the recipient for which this position is intended.
+|-
+| SenderUUID || Sort || The UUID of the sender of this position data. Together with the RecipientUUID above forms a unique ID in the database. Never shared with the recipient.
+|-
+| SenderNickname || - || The self-chosen Nickname of the sender of this position data.
+|-
+| RecipientPublicKey || - || The public key of the recipient, as stored on the sender device. Just used for debug.
+|-
+| Timestamp || - || The timestamp when the last position update was received by the server.
+|-
+| EncryptedPositionData || - || The position encrypted with the public key above. Contains a latitude and a longitude.
+|}
