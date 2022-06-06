@@ -1,6 +1,7 @@
 This document specifies all key algorithms
-For table definitions, see [[Detailed data processing model]]
-= Device runs first time after reset or install =
+For table definitions, see [[Data model]]
+
+= Case: Device runs first time after reset or install =
 
 == Device ==
  TABLE General
@@ -22,7 +23,7 @@ For table definitions, see [[Detailed data processing model]]
   SET Data.UUID as Request.UUID
   STORE Data in Recipients
 
-= Device has a new position =
+= Case: Device has a new position =
 
  TABLE Recipients
  TABLE General
@@ -36,7 +37,7 @@ For table definitions, see [[Detailed data processing model]]
  END
  SEND Message 
 
-= Server receives a message =
+= Case: Server receives a message =
 
  TABLE PublicKeyToUUIDMapping
  TABLE LastKnownPositions
@@ -52,7 +53,7 @@ For table definitions, see [[Detailed data processing model]]
   STORE Entry in LastKnownPositions
  END
 
-= Server receives a position request =
+= Case: Server receives a position request =
 
  TABLE PublicKeyToUUIDMapping
  TABLE LastKnownPositions
