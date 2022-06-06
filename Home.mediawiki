@@ -11,6 +11,6 @@ Trusted Children is developed by privacy-minded parents. We believe that for chi
 
 = Technical documentation =
 # [[Security model]]
-# [[Detailed data processing model]]
+# [[Data model]]
 # [[Pseudocode implementation]]
 
