@@ -17,8 +17,10 @@ For table definitions, see [[Data model]]
  TABLE Recipients
 
  SET StoredUUID as GET PublicKeyToUUIDMapping.UUID where 
-                   PublicKey equals Request.RecipientPublicKey
- IF StoredUUID is NULL
+                   PublicKey equals Request.PublicKey
+ SET StoredPublicKey as GET PublicKeyToUUIDMapping.PublicKey where 
+                   UUID equals Request.UUID
+ IF StoredUUID is NULL AND StoredPublicKey is NULL
   SET Data.PublicKey as Request.PublicKey
   SET Data.UUID as Request.UUID
   STORE Data in Recipients
@@ -55,6 +57,7 @@ For table definitions, see [[Data model]]
 
 = Case: Server receives a position request =
 
+== Server ==
  TABLE PublicKeyToUUIDMapping
  TABLE LastKnownPositions
 
@@ -66,3 +69,19 @@ For table definitions, see [[Data model]]
   SET Message[I].EncryptedPositionData as ThisPosition.EncryptedPositionData
  END
  SEND Message
+
+== Device ==
+ TABLE BlockedSenderPublicKeys
+
+ FOR PositionMessage in Message
+  IF PositionMessage.PublicKey not exists in BlockedSenderPublicKeys
+   CALL ShowSenderPosition with PositionMessage
+  END
+ END 
+
+= Case: Recipient wants to block sender =
+
+ TABLE BlockedSenderPublicKeys
+
+ SET PublicKeyToBlock as CALL GetPublicKeyOfUserToBlock
+ Store PublicKeyToBlock in BlockedSenderPublicKeys
