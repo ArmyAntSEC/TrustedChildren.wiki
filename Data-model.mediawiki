@@ -9,6 +9,8 @@ These is the generic configuration data stored on the device. These are used bot
 |-
 ! Field !! Comment 
 |-
+| MyNickname || My nickname that others can use to recognise me in a list. Just used for informational purposes and need not be unique.
+|-
 | PrivateKey || The private key used to decrypt any positions sent to me.
 |-
 | PublicKey || The public key shared with anyone whose position we want to access.
@@ -23,7 +25,7 @@ This table contains one row per device we have allowed to receive our position a
 |-
 ! Field !! Comment 
 |-
-| Nickname || The nickname of the position recipient
+| Recipient Nickname || The nickname of the position recipient. Just used for informational position.
 |-
 | RecipientPublicKey || The public key of the position recipient
 |}
@@ -37,7 +39,7 @@ The server stores the following tables.
 == Public key to UUID mapping ==
 The recipient will use its UUID to list all senders who have sent a position. But the senders do not have access to the receivers' UUID but only their PublicKey. So the backend must be able to map from PublicKey to UUID.
 
-Each time a device first connects to the server after a reset or fresh install, it creates an entry in this table. This table is an append-only table and rows cannot be changed once created.
+Each time a device first connects to the server after a reset or fresh install, it creates an entry in this table. This table is an append-only table and rows cannot be changed once created to ensure that a UUID/PublicKey combo is reserved once created.
 
 {|
 |+ Mapping between public key and UUID
@@ -51,13 +53,13 @@ Each time a device first connects to the server after a reset or fresh install, 
 
 == Last known position table ==
 
-The last known position table is the heart of the server. It contains one record for each position sent to each recipient. 
+The last known position table is the heart of the server. It contains one record for combination of sender and recipient. That record contains the last reported position of the sender, encrypted with the recipient's public key.
 {|
 |+ List of encrypted last known positions.
 |-
 ! Field !! Primary !! Comment
 |-
-| RecipientUUID || X || The UUID of the recipient for which this position is intended.
+| RecipientUUID || X || The UUID of the recipient for which this position is intended. Taken from the mapping table above as the sender does not know the UUID of the recipient.
 |-
 | SenderUUID || Sort || The UUID of the sender of this position data. Together with the RecipientUUID above forms a unique ID in the database. Never shared with the recipient.
 |-
