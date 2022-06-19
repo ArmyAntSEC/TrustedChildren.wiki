@@ -11,6 +11,7 @@ Trusted Children is developed by privacy-minded parents. We believe that for chi
 
 = Technical documentation =
 # [[Security model]]
+# [[Flow chart of the key workflows| https://whimsical.com/trusted-children-flowcharts-9zzxpPY5XwEv7bm6chm8rr]]
 # [[Data model]]
 # [[Pseudocode implementation]]
 # [[App design | https://www.figma.com/file/zCRWFsNT5eds0EcHUzoSjO/TrustedChildren-App?node-id=0%3A1]]
